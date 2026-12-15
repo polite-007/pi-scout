@@ -1,4 +1,4 @@
-# pi-redteam-tool
+# pi-scout
 
 Red team reconnaissance tools for [Pi Coding Agent](https://pi.dev).
 
@@ -17,19 +17,20 @@ Red team reconnaissance tools for [Pi Coding Agent](https://pi.dev).
 ## Installation
 
 ```bash
-pi install npm:@polite-007/pi-redteam-tool
+pi install npm:@polite-007/pi-scout
 ```
 
 Or from git:
 
 ```bash
-pi install git:github.com/polite-007/pi-redteam-tool
+pi install git:github.com/polite-007/pi-scout
 ```
 
 ## Configuration
 
 All configuration lives in `~/.pi/agent/settings.json`, under the `redteam`
-key. Credentials are **not** read from the environment — one source means the
+key (kept from the old name so existing setups keep working). Credentials are
+**not** read from the environment — one source means the
 key, proxy or path a tool uses is always the one the file names.
 
 ```json
@@ -93,15 +94,15 @@ Agent: Uses fofa_search tool
 Or invoke via extension command:
 
 ```
-/skill:redteam-fofa-guide
+/skill:scout-recon
 ```
 
 ## Development
 
 ```bash
 # Clone
-git clone https://github.com/polite-007/pi-redteam-tool
-cd pi-redteam-tool
+git clone https://github.com/polite-007/pi-scout
+cd pi-scout
 
 # Test single extension
 node --test extensions/fofa-search/index.test.mjs

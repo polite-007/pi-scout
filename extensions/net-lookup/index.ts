@@ -285,7 +285,7 @@ async function runBgp(
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { Accept: "application/json", "User-Agent": "pi-redteam-net-lookup/0.1" },
+      headers: { Accept: "application/json", "User-Agent": "pi-scout-net-lookup/0.1" },
     });
     if (!res.ok) {
       return { ok: false, url, error: `BGPView HTTP ${res.status}`, status: res.status };
@@ -361,7 +361,7 @@ async function fetchJson<T>(
       signal: controller.signal,
       headers: {
         Accept: "application/json",
-        "User-Agent": "pi-redteam-net-lookup/0.1",
+        "User-Agent": "pi-scout-net-lookup/0.1",
       },
     });
     if (!res.ok) {

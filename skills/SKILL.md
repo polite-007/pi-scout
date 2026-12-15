@@ -1,5 +1,5 @@
 ---
-name: redteam-recon
+name: scout-recon
 description: Red team reconnaissance tools for OSINT, network discovery, and asset enumeration. Use when gathering intelligence about targets, querying DNS records, searching FOFA/BGP data, or performing passive DNS lookups.
 ---
 

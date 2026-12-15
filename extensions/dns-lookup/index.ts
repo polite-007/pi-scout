@@ -568,7 +568,7 @@ async function queryCrtSh(
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { Accept: "application/json", "User-Agent": "pi-redteam-dns/0.1" },
+      headers: { Accept: "application/json", "User-Agent": "pi-scout-dns/0.1" },
     });
     if (!res.ok) {
       return { names: [], error: `crt.sh HTTP ${res.status}`, count: 0 };
@@ -603,7 +603,7 @@ async function queryHackerTargetReverseIp(
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { "User-Agent": "pi-redteam-dns/0.1" },
+      headers: { "User-Agent": "pi-scout-dns/0.1" },
     });
     const text = (await res.text()).trim();
     if (!res.ok) return { domains: [], error: `hackertarget HTTP ${res.status}` };
@@ -639,7 +639,7 @@ async function querySecurityTrailsIp(
       headers: {
         APIKEY: apiKey,
         Accept: "application/json",
-        "User-Agent": "pi-redteam-dns/0.1",
+        "User-Agent": "pi-scout-dns/0.1",
       },
     });
     if (!res.ok) {
@@ -726,7 +726,7 @@ async function queryOtx(
       signal: controller.signal,
       headers: {
         Accept: "application/json",
-        "User-Agent": "pi-redteam-dns/0.1",
+        "User-Agent": "pi-scout-dns/0.1",
       },
     });
     if (!res.ok) {
@@ -802,7 +802,7 @@ async function queryWayback(
       signal: controller.signal,
       headers: {
         Accept: "application/json",
-        "User-Agent": "pi-redteam-dns/0.1",
+        "User-Agent": "pi-scout-dns/0.1",
       },
     });
     if (!res.ok) {

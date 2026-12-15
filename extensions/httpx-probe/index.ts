@@ -10,7 +10,7 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { getSettingString, readSettings } from "../../_shared/settings.ts";
 
-const DEFAULT_UA = "pi-redteam-tool-httpx-probe/0.3";
+const DEFAULT_UA = "pi-scout-httpx-probe/0.3";
 const DEFAULT_MAX_REDIRECTS = 10;
 const DEFAULT_BODY_PREVIEW = 4096;
 const MAX_REQUEST_BODY_BYTES = 1024 * 1024;

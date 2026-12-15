@@ -108,7 +108,7 @@ async function queryOneDoh(
       signal: controller.signal,
       headers: {
         Accept: "application/dns-json",
-        "User-Agent": "pi-redteam-dns/0.1",
+        "User-Agent": "pi-scout-dns/0.1",
       },
     });
     if (!res.ok) throw new Error(`DoH HTTP ${res.status} (${endpoint})`);

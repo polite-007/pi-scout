@@ -1,16 +1,16 @@
 {
-  "name": "@polite-007/pi-redteam-tool",
+  "name": "@polite-007/pi-scout",
   "version": "0.8.0",
   "description": "Red team tools for Pi Coding Agent: OSINT, network reconnaissance, and asset discovery",
   "keywords": ["pi-package", "pi-extension", "red-team", "osint", "security"],
   "license": "MIT",
-  "homepage": "https://github.com/polite-007/pi-redteam-tool#readme",
+  "homepage": "https://github.com/polite-007/pi-scout#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/polite-007/pi-redteam-tool.git"
+    "url": "git+https://github.com/polite-007/pi-scout.git"
   },
   "bugs": {
-    "url": "https://github.com/polite-007/pi-redteam-tool/issues"
+    "url": "https://github.com/polite-007/pi-scout/issues"
   },
   "pi": {
     "extensions": ["./extensions"],
