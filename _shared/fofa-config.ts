@@ -6,6 +6,10 @@
  * `REDTEAM_FOFA_KEY` / `REDTEAM_FOFA_BASE_URL`
  * environment variables are no longer consulted: the account a tool spends
  * F-points on should not depend on which shell happened to launch the agent.
+ * A value in the file may still *reference* an environment variable (`key:
+ * "$FOFA_KEY"`), expanded by `getSettingString` — the file chooses what is
+ * configured and which variable names it; the environment only supplies the
+ * value that the file asks for.
  *
  * This used to be copy-pasted verbatim into both fofa_search and fofa_host.
  * Keeping it in one place means a change to the loading rules cannot be

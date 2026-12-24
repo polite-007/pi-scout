@@ -159,6 +159,44 @@ test("loadFofaConfig: ignores the REDTEAM_FOFA_* environment variables", () => {
   });
 });
 
+test("loadFofaConfig: expands a $FOFA_KEY reference from the settings file", () => {
+  // The file names the variable it wants; the environment only supplies the
+  // value. This is the supported way to keep the key out of a synced file.
+  withEnv(() => {
+    const { file, dir } = tempSettings(
+      JSON.stringify({ redteam: { fofa: { key: "$FOFA_KEY" } } }),
+    );
+    try {
+      process.env.FOFA_KEY = "from-env-value";
+      process.env.PI_SETTINGS_PATH = file;
+
+      assert.deepEqual(loadFofaConfig(), {
+        key: "from-env-value",
+        baseUrl: "https://fofa.info",
+      });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+test("loadFofaConfig: $FOFA_KEY with the variable unset is not configuration", () => {
+  // undefined, never the literal text — `$FOFA_KEY` must not be sent as a key.
+  withEnv(() => {
+    const { file, dir } = tempSettings(
+      JSON.stringify({ redteam: { fofa: { key: "$FOFA_KEY" } } }),
+    );
+    try {
+      delete process.env.FOFA_KEY;
+      process.env.PI_SETTINGS_PATH = file;
+
+      assert.equal(loadFofaConfig(), null);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 test("loadFofaConfig: an env-only key is not configuration", () => {
   withEnv(() => {
     process.env.REDTEAM_FOFA_KEY = "from-env";

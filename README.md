@@ -29,23 +29,24 @@ pi install git:github.com/polite-007/pi-scout
 ## Configuration
 
 All configuration lives in `~/.pi/agent/settings.json`, under the `redteam`
-key (kept from the old name so existing setups keep working). Credentials are
-**not** read from the environment — one source means the
-key, proxy or path a tool uses is always the one the file names.
+key (kept from the old name so existing setups keep working). The file is
+the one place that decides **what** is configured — values may reference
+environment variables (below), so secrets can stay out of a file that gets
+synced or committed, but a `REDTEAM_*` fallback is never read.
 
 ```json
 {
   "redteam": {
     "fofa": {
-      "key": "your-fofa-api-key",
+      "key": "$FOFA_KEY",
       "baseUrl": "https://fofa.info"
     },
     "httpx": {
       "binary": "/path/to/httpx",
-      "proxy": "socks5://127.0.0.1:1080"
+      "proxy": "socks5://${HTTPX_PROXY_HOST}:1080"
     },
     "dns-lookup": {
-      "securityTrailsKey": "your-securitytrails-key",
+      "securityTrailsKey": "$SECURITYTRAILS_KEY",
       "dohServer": "auto"
     },
     "net-lookup": {}
@@ -53,12 +54,27 @@ key, proxy or path a tool uses is always the one the file names.
 }
 ```
 
+### Environment Variables in Values
+
+Any string value may use the standard shell forms, expanded at read time:
+
+| Syntax | Meaning |
+|--------|---------|
+| `$NAME` | replaced by the environment variable `NAME` |
+| `${NAME}` | same, but allows refs inside longer words (`pre-${NAME}-post`) |
+| `$$` | a literal `$` |
+
+A reference to a variable that is **unset or empty** makes the whole setting
+count as unconfigured — the literal text `$FOFA_KEY` is never sent to a tool.
+Expansion happens on every read, so exporting a variable mid-session takes
+effect on the next tool call.
+
 Configuration is grouped by tool under `redteam`: `fofa`, `httpx`,
 `dns-lookup`, `net-lookup`. Keys in the table are relative to `redteam`.
 
 | Key | Used by | Required | Description |
 |-----|---------|----------|-------------|
-| `fofa.key` | `fofa_search`, `fofa_host`, `fofa_stats` | yes | FOFA API key; without it the tools report `FOFA_NOT_CONFIGURED` |
+| `fofa.key` | `fofa_search`, `fofa_host`, `fofa_stats` | yes | FOFA API key (may be `"$FOFA_KEY"`); without it the tools report `FOFA_NOT_CONFIGURED` |
 | `fofa.baseUrl` | FOFA tools | no | FOFA API base URL (default: `https://fofa.info`) |
 | `httpx.binary` | `httpx_probe` | no | Path to the httpx binary (default: `httpx` from `PATH`) |
 | `httpx.proxy` | `httpx_probe` | no | Proxy passed to httpx (default: none) |
@@ -78,9 +94,10 @@ The old `redteam.passiveDns` section is no longer read; its key moved to
 |----------|-------------|
 | `PI_SETTINGS_PATH` | Path to the settings file (default: `~/.pi/agent/settings.json`) |
 
-`PI_SETTINGS_PATH` is the only variable read anywhere: it *locates* the config
-file rather than carrying configuration. `REDTEAM_FOFA_*`, `REDTEAM_HTTPX_*` and
-`REDTEAM_PASSIVE_DNS_KEY` are no longer read.
+`PI_SETTINGS_PATH` is the only variable read as a whole setting: it *locates*
+the config file rather than carrying configuration. `REDTEAM_FOFA_*`,
+`REDTEAM_HTTPX_*` and `REDTEAM_PASSIVE_DNS_KEY` are no longer read — to source
+a value from the environment, reference it from the file (`"$FOFA_KEY"`).
 
 ## Usage
 
@@ -108,7 +125,7 @@ cd pi-scout
 node --test extensions/fofa-search/index.test.mjs
 
 # Test all
-node --test extensions/**/*.test.mjs
+node --test _shared/settings.test.mjs extensions/*/index.test.mjs
 ```
 
 ## License
